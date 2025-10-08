@@ -17,9 +17,8 @@ Plebbit.challenges['test-iframe'] = (subplebbitChallengeSettings) => {
     getChallenge: async (subplebbitChallengeSettings, challengeRequestMessage, challengeIndex) => {
       const author = Object.values(challengeRequestMessage).find(obj => obj?.author)?.author
       const authorEthWallet = author?.wallets?.base || author?.wallets?.eth
-      const ethAddress = authorEthWallet?.address
       return {
-        challenge: `https://example.com?eth-address=${ethAddress}`,
+        challenge: `https://example.com?eth-address=${authorEthWallet?.address}`,
         verify: () => ({
           success: false,
           error: 'failed iframe challenge'
